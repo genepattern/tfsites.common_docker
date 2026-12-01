@@ -6,6 +6,9 @@ COPY tfsites-webportal /build/tfsites-webportal
 
 ENV PYTHONPATH="${PYTHONPATH}:/build/tfsites-webportal"
 
+# bullseye is EOL: its security packages now live only on archive.debian.org
+RUN sed -i 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' /etc/apt/sources.list
+
 RUN apt update && \
     DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends \
     libc6 \
